@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="moduloCuidados" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- ===================================================================== -->
+    <!-- COLUMNA IZQUIERDA (6 cols): Cuidado sonda + Cuidados con sonda vesical -->
+    <!-- ===================================================================== -->
+    <div class="lg:col-span-6 flex flex-col gap-4">
+
+        <!-- TARJETA 1: Cuidado sonda -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+            <h3 class=" uppercase text-sm font-extrabold text-blue-900/90 mb-2 -mt-1">Cuidado sonda</h3>
+
+            <!-- Encabezados de tabla -->
+            <div class="grid grid-cols-12 gap-2 px-3 mb-1.5 text-[9.5px] font-bold tracking-wider text-slate-400 uppercase">
+                <div class="col-span-4">Tipo Sonda</div>
+                <div class="col-span-4 text-center">Fecha Inserción</div>
+                <div class="col-span-4 text-center">Fecha Cambio</div>
+            </div>
+
+            <!-- Filas de sondas -->
+            <div class="space-y-2">
+                <!-- SGT -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-lg px-3.5 py-1">
+                    <label class="col-span-4 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkSondaSGT"
+                               name="sondas[]"
+                               value="SGT"
+                               onchange="toggleFilaFechas('chkSondaSGT', 'insSGT', 'camSGT'); actualizarBadgeCuidados();"
+                               class="chk-sonda w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>SGT</span>
+                    </label>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="insSGT" name="fechaInsercionSGT" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camSGT" name="fechaCambioSGT" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- SOY -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-lg px-3.5 py-1">
+                    <label class="col-span-4 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkSondaSOY"
+                               name="sondas[]"
+                               value="SOY"
+                               onchange="toggleFilaFechas('chkSondaSOY', 'insSOY', 'camSOY'); actualizarBadgeCuidados();"
+                               class="chk-sonda w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>SOY</span>
+                    </label>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="insSOY" name="fechaInsercionSOY" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camSOY" name="fechaCambioSOY" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- SNY -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-4 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkSondaSNY"
+                               name="sondas[]"
+                               value="SNY"
+                               onchange="toggleFilaFechas('chkSondaSNY', 'insSNY', 'camSNY'); actualizarBadgeCuidados();"
+                               class="chk-sonda w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>SNY</span>
+                    </label>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="insSNY" name="fechaInsercionSNY" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camSNY" name="fechaCambioSNY" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- SGN -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-lg px-3.5 py-1">
+                    <label class="col-span-4 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkSondaSGN"
+                               name="sondas[]"
+                               value="SGN"
+                               onchange="toggleFilaFechas('chkSondaSGN', 'insSGN', 'camSGN'); actualizarBadgeCuidados();"
+                               class="chk-sonda w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>SGN</span>
+                    </label>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="insSGN" name="fechaInsercionSGN" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camSGN" name="fechaCambioSGN" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- SOG -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-lg px-3.5 py-1">
+                    <label class="col-span-4 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkSondaSOG"
+                               name="sondas[]"
+                               value="SOG"
+                               onchange="toggleFilaFechas('chkSondaSOG', 'insSOG', 'camSOG'); actualizarBadgeCuidados();"
+                               class="chk-sonda w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>SOG</span>
+                    </label>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="insSOG" name="fechaInsercionSOG" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camSOG" name="fechaCambioSOG" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TARJETA 2: Cuidados con sonda vesical -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col gap-3.5">
+
+            <!-- Cabecera: Título + Switch | Fecha cambio -->
+            <div class="flex flex-wrap items-center justify-between -mt-4 -mb-2 ">
+                <div class="flex items-center -mb- gap-2">
+                    <h3 class="uppercase text-sm font-extrabold text-blue-900/90 ">Cuidados con sonda vesical</h3>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox"
+                               id="switchSondaVesical"
+                               name="tieneSondaVesical"
+                               onchange="toggleSondaVesical(); actualizarBadgeCuidados();"
+                               class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                </div>
+
+                <div class="flex items-center gap-2 mt-2 ">
+                    <span class="text-[10.5px] text-slate-400">Fecha cambio:</span>
+                    <input type="date"
+                           id="fechaCambioVesical"
+                           name="fechaCambioSondaVesical"
+                           disabled
+                           class=" w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                </div>
+            </div>
+
+            <!-- Irrigación de sonda vesical con -->
+            <div>
+                <label for="irrigacionVesical" class="block text-[11px] text-slate-500 mb-1.5">Irrigación de sonda vesical con:</label>
+                <input type="text"
+                       id="irrigacionVesical"
+                       name="irrigacionSondaVesical"
+                       placeholder="Ej: Solución salina"
+                       disabled
+                       class="w-full h-8 px-3.5 text-xs bg-slate-50 border border-slate-200/80 rounded-xl text-slate-700 placeholder-slate-400 disabled:opacity-60 focus:outline-none focus:border-blue-500 focus:bg-white transition">
+            </div>
+
+            <!-- Fila inferior: Realizar cateterismo vesical cada | Horas de aplicación / administración -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-0.5">
+                <div class="sm:col-span-4">
+                    <label for="frecuenciaCateterismo" class="block text-[10.5px] font-medium text-slate-700 mb-1.5">Realizar cateterismo vesical cada:</label>
+                    <div class="relative">
+                        <select id="frecuenciaCateterismo"
+                                name="frecuenciaCateterismo"
+                                onchange="actualizarBadgeCuidados()"
+                                class="w-full appearance-none px-2 h-8 pr-7 text-xs bg-slate-50/80 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-blue-500 focus:bg-white transition cursor-pointer">
+                            <option value="">Seleccionar hora</option>
+                            <option value="2h">2 horas</option>
+                            <option value="4h">4 horas</option>
+                            <option value="6h">6 horas</option>
+                            <option value="8h">8 horas</option>
+                            <option value="12h">12 horas</option>
+                            <option value="24h">24 horas</option>
+                        </select>
+                        <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Pastilla de horas: 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 2 | 4 | 6 -->
+                <div class="sm:col-span-8">
+                    <span class="block text-[10.5px] font-medium text-slate-700 mb-1.5">Horas de aplicación / administración</span>
+                    <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-1.5 py-1 divide-x divide-slate-200/80 overflow-x-auto">
+                        <label th:each="hora : ${ {'8','10','12','14','16','18','20','22','24','2','4','6'} }"
+                               class="flex-1 flex justify-center px-0.5 cursor-pointer select-none">
+                            <input type="checkbox" name="horasCateterismo[]" th:value="${hora}" class="peer sr-only">
+                            <span th:text="${hora}"
+                                  class="w-6 h-6 rounded-md flex items-center justify-center text-[10.5px] font-medium text-slate-600 hover:bg-slate-100 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:font-bold transition">
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COLUMNA DERECHA (6 cols): Cuidados con dren + Cuidado acceso venoso   -->
+    <!-- ===================================================================== -->
+    <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col gap-3 ">
+
+        <!-- 1. SECCIÓN CUIDADOS CON DREN -->
+        <div class="">
+            <h3 class="uppercase text-sm font-extrabold text-blue-900/90 mb-3 -mt-2">Cuidados con dren:</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+                <!-- Cráneo -->
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="drenes[]" value="Cráneo" class="peer sr-only">
+                    <div class="w-full py-1.5 px-3 text-center text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 peer-checked:bg-blue-50 peer-checked:border-blue-500 peer-checked:text-blue-700 peer-checked:font-semibold transition">
+                        Cráneo
+                    </div>
+                </label>
+
+                <!-- Tórax -->
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="drenes[]" value="Tórax" class="peer sr-only">
+                    <div class="w-full py-1.5 px-3 text-center text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 peer-checked:bg-blue-50 peer-checked:border-blue-500 peer-checked:text-blue-700 peer-checked:font-semibold transition">
+                        Tórax
+                    </div>
+                </label>
+
+                <!-- Abdominal -->
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="drenes[]" value="Abdominal" class="peer sr-only">
+                    <div class="w-full py-1.5 px-3 text-center text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 peer-checked:bg-blue-50 peer-checked:border-blue-500 peer-checked:text-blue-700 peer-checked:font-semibold transition">
+                        Abdominal
+                    </div>
+                </label>
+
+                <!-- Nefrostomía -->
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="drenes[]" value="Nefrostomía" class="peer sr-only">
+                    <div class="w-full py-1.5 px-3 text-center text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 peer-checked:bg-blue-50 peer-checked:border-blue-500 peer-checked:text-blue-700 peer-checked:font-semibold transition">
+                        Nefrostomía
+                    </div>
+                </label>
+
+            </div>
+        </div>
+
+        <hr class="border-slate-100">
+
+        <!-- 2. SECCIÓN CUIDADO ACCESO VENOSO -->
+        <div>
+            <div class="grid grid-cols-12 gap-2 items-center mb-1">
+                <h3 class="col-span-5 text-sm font-extrabold text-blue-900/90 uppercase">Cuidado acceso venoso</h3>
+                <div class="col-span-3 sm:col-span-3 text-center text-[9.5px] font-bold tracking-wider text-slate-400 uppercase">Fecha Inicio</div>
+                <div class="col-span-4 sm:col-span-4 text-center text-[9.5px] font-bold tracking-wider text-slate-400 uppercase">Fecha Cambio/Curación</div>
+            </div>
+
+            <div class="space-y-2">
+                <!-- Vena perif. 1 -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoVP1"
+                               name="accesosVenosos[]"
+                               value="Vena perif. 1"
+                               onchange="toggleFilaFechas('chkAccesoVP1', 'iniVP1', 'camVP1'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>Vena perif. 1</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniVP1" name="fechaInicioVP1" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camVP1" name="fechaCambioVP1" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- Vena perif. 2 -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoVP2"
+                               name="accesosVenosos[]"
+                               value="Vena perif. 2"
+                               onchange="toggleFilaFechas('chkAccesoVP2', 'iniVP2', 'camVP2'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>Vena perif. 2</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniVP2" name="fechaInicioVP2" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camVP2" name="fechaCambioVP2" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- Vena perif. 3 -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoVP3"
+                               name="accesosVenosos[]"
+                               value="Vena perif. 3"
+                               onchange="toggleFilaFechas('chkAccesoVP3', 'iniVP3', 'camVP3'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>Vena perif. 3</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniVP3" name="fechaInicioVP3" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camVP3" name="fechaCambioVP3" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- CVC -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoCVC"
+                               name="accesosVenosos[]"
+                               value="CVC"
+                               onchange="toggleFilaFechas('chkAccesoCVC', 'iniCVC', 'camCVC'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>CVC</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniCVC" name="fechaInicioCVC" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camCVC" name="fechaCambioCVC" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- PICC -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoPICC"
+                               name="accesosVenosos[]"
+                               value="PICC"
+                               onchange="toggleFilaFechas('chkAccesoPICC', 'iniPICC', 'camPICC'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>PICC</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniPICC" name="fechaInicioPICC" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camPICC" name="fechaCambioPICC" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <!-- C.Implante -->
+                <div class="grid grid-cols-12 gap-2 items-center bg-slate-50/70 border border-slate-200/70 rounded-xl px-3.5 py-1">
+                    <label class="col-span-5 flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAccesoImplante"
+                               name="accesosVenosos[]"
+                               value="C.Implante"
+                               onchange="toggleFilaFechas('chkAccesoImplante', 'iniImplante', 'camImplante'); actualizarBadgeCuidados();"
+                               class="chk-acceso w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span>C.Implante</span>
+                    </label>
+                    <div class="col-span-3 flex justify-center">
+                        <input type="date" id="iniImplante" name="fechaInicioImplante" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div class="col-span-4 flex justify-center">
+                        <input type="date" id="camImplante" name="fechaCambioImplante" disabled class="w-full max-w-[140px] pl-8 px-2 py-0.5 text-[11px] bg-white border border-slate-200 rounded-lg text-slate-600 disabled:bg-slate-50 disabled:opacity-60 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="moduloDominios" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+    <!-- ===================================================================== -->
+    <!-- COLUMNA IZQUIERDA (4 cols): Dominios NANDA y Riesgos Clínicos         -->
+    <!-- ===================================================================== -->
+    <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl pl-5 pr-6 pt-4 pb-4 shadow-2xs flex flex-col gap-4">
+
+        <!-- Bloque Dominios NANDA (Selección Múltiple Interna) -->
+        <div class="relative" id="wrapperDominiosNanda">
+            <label class="uppercase block text-sm font-extrabold text-blue-900/90 mb-2">
+                Dominios NANDA
+            </label>
+
+            <!-- Caja del selector (contiene el placeholder O los chips adentro) -->
+            <div id="btnDropdownDominios"
+                 onclick="toggleDropdownDominios()"
+                 tabindex="0"
+                 class="w-full min-h-[30px] bg-slate-50/70 hover:bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-600 flex items-center justify-between gap-2 focus:outline-none focus:border-blue-500 focus:bg-white transition cursor-pointer">
+
+                <div class="flex flex-wrap items-center gap-1.5 flex-1">
+                    <span id="textoPlaceholderDominios" class="text-slate-500">Selecciona el dominio</span>
+                    <div id="chipsDominiosSeleccionados" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+
+                <svg id="iconoDropdownDominios" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+
+            <!-- Lista desplegable con Checkboxes: name="dominios" y value con el texto legible para imprimir -->
+            <div id="listaDropdownDominios"
+                 class="hidden absolute left-0 right-0 z-30 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg max-h-56 overflow-y-auto p-1.5 space-y-0.5">
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Promoción de la salud" data-label="Promoción de la salud" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Promoción de la salud</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Nutrición" data-label="Nutrición" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Nutrición</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Eliminación e intercambio" data-label="Eliminación e intercambio" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Eliminación e intercambio</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Actividad / Reposo" data-label="Actividad / Reposo" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Actividad / Reposo</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Percepción / Cognición" data-label="Percepción / Cognición" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Percepción / Cognición</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Autopercepción" data-label="Autopercepción" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Autopercepción</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Rol / Relaciones" data-label="Rol / Relaciones" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Rol / Relaciones</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Sexualidad" data-label="Sexualidad" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Sexualidad</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Afrontamiento / Tolerancia al estrés" data-label="Afrontamiento / Estrés" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Afrontamiento / Tolerancia al estrés</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Principios vitales" data-label="Principios vitales" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Principios vitales</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Seguridad / Protección" data-label="Seguridad / Protección" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Seguridad / Protección</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Confort" data-label="Confort" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Confort</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-slate-50 text-xs text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" name="dominios" value="Crecimiento / Desarrollo" data-label="Crecimiento / Desarrollo" onchange="actualizarChipsDominios()" class="chk-dominio w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>Crecimiento / Desarrollo</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Bloque Riesgos Clínicos -->
+        <div>
+            <h3 class="uppercase text-sm font-extrabold text-blue-900/90 ">Riesgos clínicos</h3>
+
+            <div class="space-y-2.5 text-xs text-slate-700 ">
+                <!-- Alergia a medicamentos o alimentos + Input -->
+                <div class="flex items-center justify-between pt-1">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkAlergia"
+                               name="riesgosClinicos"
+                               value="Alergia a medicamentos o alimentos"
+                               onchange="toggleCampoInline('chkAlergia', 'inputAlergia'); actualizarContadorRiesgos();"
+                               class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                        <span>Alergia a medicamentos o alimentos</span>
+                    </label>
+                    <input type="text"
+                           id="inputAlergia"
+                           name="detalleAlergia"
+                           disabled
+                           placeholder="Escribir..."
+                           class="w-10 sm:w-32 px-2.5 py-0.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 disabled:opacity-60 focus:outline-none focus:border-blue-500 focus:bg-white transition">
+                </div>
+
+                <!-- Fuga, suicidio o robo de niños -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox"
+                           name="riesgosClinicos"
+                           value="Fuga, suicidio o robo de niños"
+                           onchange="actualizarContadorRiesgos()"
+                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                    <span>Fuga, suicidio o robo de niños</span>
+                </label>
+
+                <!-- Broncoaspiración -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox"
+                           name="riesgosClinicos"
+                           value="Broncoaspiración"
+                           onchange="actualizarContadorRiesgos()"
+                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                    <span>Broncoaspiración</span>
+                </label>
+
+                <!-- Desnutrición -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox"
+                           name="riesgosClinicos"
+                           value="Desnutrición"
+                           onchange="actualizarContadorRiesgos()"
+                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                    <span>Desnutrición</span>
+                </label>
+
+                <!-- Riesgo de flebitis -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none -pb-4">
+                    <input type="checkbox"
+                           name="riesgosClinicos"
+                           value="Riesgo de flebitis"
+                           onchange="actualizarContadorRiesgos()"
+                           class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                    <span>Riesgo de flebitis</span>
+                </label>
+
+                <!-- Riesgo de caídas + Fecha próxima revisión -->
+                <div class="flex flex-wrap items-center justify-between ">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="chkCaidas"
+                               name="riesgosClinicos"
+                               value="Caídas"
+                               onchange="toggleCampoInline('chkCaidas', 'fechaCaidas'); actualizarContadorRiesgos();"
+                               class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer riesgo-check">
+                        <span>Riesgo de caídas</span>
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10.5px] text-slate-400">Fecha próxima revisión</span>
+                        <input type="date"
+                               id="fechaCaidas"
+                               name="fechaRevisionCaidas"
+                               disabled
+                               class="pl-4 w-28 px-1 py-0.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg text-slate-600 disabled:opacity-60 focus:outline-none focus:border-blue-500 focus:bg-white transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COLUMNA CENTRAL (5 cols): Lesiones de Piel + Riesgos Ind. y Poblac.   -->
+    <!-- ===================================================================== -->
+    <div class="lg:col-span-5 flex flex-col gap-3">
+
+        <!-- Tarjeta Superior: Lesiones de Piel -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl pb-5 pl-5 pr-5 pt-4 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between pb-4 ">
+                <h3 class="uppercase text-sm font-extrabold text-blue-900/90">Lesiones de Piel</h3>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10.5px] text-slate-400">Fecha próxima revisión</span>
+                    <input type="date"
+                           id="fechaLesionesPiel"
+                           name="fechaRevisionPiel"
+                           class="w-28 px-2 py-0.5 pl-3 text-[11px] bg-slate-50 border border-slate-200 rounded-lg text-slate-600 focus:outline-none focus:border-blue-500 focus:bg-white transition">
+                </div>
+            </div>
+
+            <!-- Campo oculto sincronizado con plan.put("riesgoPiel", ...) -->
+            <input type="hidden" id="nivelRiesgoPiel" name="riesgoPiel" value="">
+
+            <!-- 3 Botones tipo píldora: Riesgo bajo / medio / alto -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button type="button"
+                        data-nivel="Bajo"
+                        onclick="seleccionarRiesgoPiel(this)"
+                        class="btn-piel rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 text-emerald-600 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Riesgo bajo
+                </button>
+
+                <button type="button"
+                        data-nivel="Medio"
+                        onclick="seleccionarRiesgoPiel(this)"
+                        class="btn-piel py-2 px-3 rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 text-amber-600 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    Riesgo medio
+                </button>
+
+                <button type="button"
+                        data-nivel="Alto"
+                        onclick="seleccionarRiesgoPiel(this)"
+                        class="btn-piel py-2 px-3 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50 text-rose-500 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    Riesgo alto
+                </button>
+            </div>
+        </div>
+
+        <!-- TARJETA: RIESGOS INDIVIDUALES / POBLACIONALES -->
+        <div class="bg-white border border-slate-200/90 rounded-xl pt-3 pb-3 pl-6 pr-6 shadow-2xs">
+
+            <!-- Cabecera: Título + Switch | Botón + Agregar fila -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2">
+                    <h3 class="uppercase text-sm font-extrabold text-blue-900/90">Riesgos Individuales / Poblacionales</h3>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox"
+                               id="switchRiesgosIP"
+                               name="tieneRiesgosIP"
+                               onchange="toggleRiesgosIP()"
+                               class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-800/90"></div>
+                    </label>
+                </div>
+
+                <button type="button"
+                        id="btnAgregarRiesgoIP"
+                        onclick="agregarFilaRiesgoIP()"
+                        disabled
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-blue-900/90 hover:bg-blue-700 disabled:bg-blue-900/20 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-lg shadow-xs transition cursor-pointer">
+                    <span>+ Agregar fila</span>
+                </button>
+            </div>
+
+            <!-- Contenedor de Tabla -->
+            <div id="contenedorTablaRiesgosIP" class="w-full transition-opacity duration-200 opacity-40 pointer-events-none select-none">
+
+                <!-- Encabezado de columnas -->
+                <div class="grid grid-cols-[25%_32.5%_32.5%_10%] items-center bg-blue-900/5 rounded-sm px-3.5 py-1.5 text-[10.5px] font-bold tracking-wider text-blue-900/80 uppercase">
+                    <div class="pr-2">Tipo Riesgo</div>
+                    <div class="px-2">Riesgo</div>
+                    <div class="px-2">Conducta</div>
+                    <div class="text-center">Acción</div>
+                </div>
+
+                <!-- Cuerpo de filas dinámicas (sin [] en los names para lectura limpia en Spring MultiValueMap) -->
+                <div id="listaFilasRiesgosIP" class="divide-y divide-slate-200/80">
+
+                    <div class="fila-riesgo-ip grid grid-cols-[25%_32.5%_32.5%_10%] items-start px-3.5 pt-2 bg-white even:bg-slate-50/90 transition">
+
+                        <!-- Columna 1: Tipo Riesgo -->
+                        <div class="pr-2">
+                            <select name="tipoRiesgoIP"
+                                    disabled
+                                    onchange="actualizarEstiloSelectRiesgo(this); actualizarContadorRiesgosIP();"
+                                    class="campo-riesgo-ip select-tipo-riesgo w-full truncate appearance-none -ml-3 pl-2.5 pr-2 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-300 disabled:bg-slate-50/70 focus:outline-none focus:border-blue-500 transition cursor-pointer">
+                                <option value="" selected>Seleccionar Riesgo</option>
+                                <option value="Riesgo poblacional">Poblacional</option>
+                                <option value="Riesgo Individual">Individual</option>
+                            </select>
+                        </div>
+
+                        <!-- Columna 2: Riesgo -->
+                        <div>
+                            <textarea name="descripcionRiesgoIP"
+                                      rows="2"
+                                      disabled
+                                      oninput="autoAjustarTextarea(this); actualizarContadorRiesgosIP();"
+                                      placeholder="Escribir riesgo"
+                                      class="campo-riesgo-ip w-full text-xs leading-relaxed text-slate-700 placeholder-slate-400 bg-transparent border border-transparent focus:border-slate-200 focus:bg-white rounded-lg px-2 py-1 resize-none focus:outline-none transition"></textarea>
+                        </div>
+
+                        <!-- Columna 3: Conducta -->
+                        <div>
+                            <textarea name="conductaRiesgoIP"
+                                      rows="2"
+                                      disabled
+                                      oninput="autoAjustarTextarea(this)"
+                                      placeholder="Escribir conducta"
+                                      class="campo-riesgo-ip w-full text-xs leading-relaxed text-slate-700 placeholder-slate-400 bg-transparent border border-transparent focus:border-slate-200 focus:bg-white rounded-lg px-2 py-1 resize-none focus:outline-none transition"></textarea>
+                        </div>
+
+                        <!-- Columna 4: Acción -->
+                        <div class="flex justify-center">
+                            <button type="button"
+                                    disabled
+                                    onclick="eliminarFilaRiesgoIP(this)"
+                                    title="Eliminar fila"
+                                    class="campo-riesgo-ip w-8 h-8 rounded-lg bg-[#A6A6A6] hover:bg-red-500 disabled:opacity-40 disabled:hover:bg-[#A6A6A6] text-white flex items-center justify-center transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COLUMNA DERECHA (3 cols): Comentarios de Enfermería                   -->
+    <!-- ===================================================================== -->
+    <div class="lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col">
+        <label for="comentariosEnfermeria" class=" uppercase text-sm font-extrabold text-blue-900/90 mb-3">
+            Comentarios
+        </label>
+        <textarea id="comentariosEnfermeria"
+                  name="comentarios"
+                  rows="5"
+                  placeholder="Escribir comentarios"
+                  class="w-full flex-1 min-h-[200px] p-3 text-xs text-slate-700 placeholder-slate-400 bg-white border border-blue-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 resize-y transition"></textarea>
+    </div>
+
+</div>
+
+</body>
+</html>

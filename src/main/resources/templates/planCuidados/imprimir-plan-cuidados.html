@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Impresión - Plan de Cuidados de Enfermería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @page {
+            size: letter landscape; /* Hoja horizontal */
+            margin: 8mm;
+        }
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background-color: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 print:p-0">
+
+<!-- Barra flotante de acciones (se oculta al imprimir) -->
+<div class="no-print max-w-[1150px] mx-auto mb-3 flex justify-end gap-2">
+    <button onclick="window.print()"
+            class="px-5 py-2 bg-[#0F3D73] hover:bg-blue-800 text-white text-xs font-semibold rounded-lg shadow cursor-pointer">
+        Imprimir / Guardar PDF
+    </button>
+    <button onclick="window.close()"
+            class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer">
+        Cerrar vista previa
+    </button>
+</div>
+
+<!-- HOJA OFICIAL HORIZONTAL -->
+<div class="max-w-[1150px] mx-auto bg-white p-5 print:p-0 shadow-sm print:shadow-none">
+
+    <!-- 1. ENCABEZADO INSTITUCIONAL DE CALIDAD -->
+    <header class="grid grid-cols-12 items-center border-b border-slate-300 pb-2.5 mb-2.5 text-[10px]">
+        <!-- Logo -->
+        <div class="col-span-3 flex items-center">
+            <img th:src="@{/images/logo-hospital.jpeg}" alt="Hospital Universitario San José" class="h-12 w-auto object-contain">
+        </div>
+
+        <!-- Título Central -->
+        <div class="col-span-5 text-center leading-tight">
+            <p class="font-bold text-[#0F3D73] text-[10.5px]">Anexo al procedimiento CEF-PD09</p>
+            <p class="font-extrabold text-slate-800 text-[11.5px] uppercase mt-0.5">PLAN DE CUIDADOS DE ENFERMERIA</p>
+            <p class="font-bold text-slate-700 text-[10.5px] uppercase">SERVICIO DE URGENCIAS E INTERNACIÓN ADULTOS</p>
+        </div>
+
+        <!-- Control Documental -->
+        <div class="col-span-2 text-center text-[9px] font-bold text-slate-700 leading-tight border-l border-r border-slate-200 px-2">
+            <p>COPIA NO CONTROLADA</p>
+            <p>CONTROL DOCUMENTAL</p>
+            <p>OFICINA PLANEACION</p>
+        </div>
+
+        <!-- Metadatos del Formato -->
+        <div class="col-span-2 pl-3 text-[9.5px] leading-snug text-slate-700">
+            <p><span class="font-bold">Página:</span> 1 de 1</p>
+            <p><span class="font-bold">Código:</span> CEF-PD09-FO02</p>
+            <p><span class="font-bold">Versión:</span> 04</p>
+            <p><span class="font-bold">Fecha:</span> Noviembre de 2025</p>
+        </div>
+    </header>
+
+    <!-- 2. DATOS DE IDENTIFICACIÓN DEL PACIENTE -->
+    <section class="bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2 mb-3 text-[10px] leading-relaxed">
+        <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-2"><span class="text-slate-500 font-semibold">Historia clínica:</span> <strong th:text="${paciente?.historiaClinica}">1002962934</strong></div>
+            <div class="col-span-3"><span class="text-slate-500 font-semibold">Paciente:</span> <strong th:text="${paciente?.nombre}">Camilo Sanchez Cruz</strong></div>
+            <div class="col-span-1"><span class="text-slate-500 font-semibold">Ingreso:</span> <strong th:text="${paciente?.ingreso}">3</strong></div>
+            <div class="col-span-2"><span class="text-slate-500 font-semibold">Procedencia:</span> <strong th:text="${paciente?.procedencia}">Popayán</strong></div>
+            <div class="col-span-1"><span class="text-slate-500 font-semibold">Edad:</span> <strong th:text="${paciente?.edad}">25</strong></div>
+            <div class="col-span-2"><span class="text-slate-500 font-semibold">Fecha de Ingreso:</span> <strong th:text="${paciente?.fechaIngreso}">02/10/2026</strong></div>
+            <div class="col-span-1 truncate"><span class="text-slate-500 font-semibold">Esp:</span> <strong th:text="${paciente?.especialidad}">Urgencias</strong></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 mt-1 pt-1 border-t border-slate-200/70">
+            <div class="col-span-2"><span class="text-slate-500 font-semibold">Entidad:</span> <strong th:text="${paciente?.entidad}">Nueva EPS</strong></div>
+            <div class="col-span-2"><span class="text-slate-500 font-semibold">Teléfono:</span> <strong th:text="${paciente?.telefono}">3156167813</strong></div>
+            <div class="col-span-3"><span class="text-slate-500 font-semibold">Boleta Entregada A:</span> <strong th:text="${paciente?.acudiente}">Daniel Cruz</strong></div>
+            <div class="col-span-1"><span class="text-slate-500 font-semibold">Cama:</span> <strong th:text="${paciente?.cama}">20</strong></div>
+            <div class="col-span-1"><span class="text-slate-500 font-semibold">Peso:</span> <strong th:text="${paciente?.peso}">60kg</strong></div>
+            <div class="col-span-3"><span class="text-slate-500 font-semibold">Diagnósticos:</span> <strong th:text="${paciente?.diagnostico}">Diagnósticos paciente</strong></div>
+        </div>
+    </section>
+
+    <!-- 3. CUERPO PRINCIPAL EN 2 COLUMNAS (Bloques 1-2 Izquierda | Bloques 3-4 Derecha) -->
+    <div class="grid grid-cols-2 gap-3.5 items-start">
+
+        <!-- ================= COLUMNA IZQUIERDA ================= -->
+        <div class="space-y-3">
+
+            <!-- BLOQUE 1: DOMINIOS NANDA, RIESGOS Y COMENTARIOS -->
+            <article class="border border-slate-300 rounded-md overflow-hidden">
+                <div class="bg-[#0F3D73] text-white font-bold text-[10.5px] uppercase px-3 py-1.5 tracking-wide">
+                    1. DOMINIOS NANDA, RIESGOS Y COMENTARIOS
+                </div>
+                <table class="w-full text-[9.5px] border-collapse">
+                    <tbody class="divide-y divide-slate-200">
+                    <tr>
+                        <td class="w-[28%] bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            DOMINIOS NANDA
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.dominiosTexto}">
+                            Actividad y Reposo | Promoción de la salud | Nutrición | Eliminación e intercambio
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            RIESGOS CLÍNICOS
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.riesgosClinicosTexto}">
+                            Alergia a medicamentos o alimentos (Penicilina) | Desnutrición | Riesgo de flebitis | Caídas - 10/12/2026
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            LESIONES DE PIEL
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug">
+                            <strong th:text="${plan.riesgoPiel}">Medio</strong>
+                            <span class="mx-1 text-slate-400">|</span>
+                            <span class="font-semibold">Fecha próxima revisión:</span>
+                            <span th:text="${plan.fechaRevisionPiel}">10/12/2026</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            RIESGOS INDIVIDUALES / POBLACIONALES
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.riesgosIndividualesTexto}">
+                            Deterioro del estado de conciencia. Conducta: Valoración neurológica horaria (escala Glasgow).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            COMENTARIOS
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.comentarios}">
+                            Paciente alerta, orientado en las tres esferas, colaborador con el equipo de salud.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <!-- BLOQUE 2: DIETAS, FRECUENCIA, TERAPIA Y VIGILANCIA -->
+            <article class="border border-slate-300 rounded-md overflow-hidden">
+                <div class="bg-[#0F3D73] text-white font-bold text-[10.5px] uppercase px-3 py-1.5 tracking-wide">
+                    2. DIETAS, FRECUENCIA, TERAPIA Y VIGILANCIA
+                </div>
+                <table class="w-full text-[9.5px] border-collapse">
+                    <tbody class="divide-y divide-slate-200">
+                    <tr>
+                        <td class="w-[28%] bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            DIETA INDICADA
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800">
+                            <span class="font-semibold mr-1.5" th:text="${plan.dietaIndicada}">Dieta blanda hiposódica</span>
+                            <span th:each="tag : ${plan.tagsDieta}"
+                                  th:text="${tag}"
+                                  class="inline-block border border-slate-400 rounded px-1.5 py-0.2 text-[8.5px] font-semibold mr-1 bg-slate-50">
+                                        Asistida
+                                    </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            TIPO NUTRICIÓN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.tipoDietaTexto}">
+                            NE | Nombre dieta: Nutrición pulmonar | Volumen: 4h | Goteo: 6h | N.° Días: 4h
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            FRECUENCIA Y MONITOREO
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.frecuenciaTexto}">
+                            SV cada: 4h | Curva T° cada: 6h | Glasgow cada: 4h — Posición: Decúbito Lateral Derecho
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            OXIGENOTERAPIA
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800" th:text="${plan.oxigenoterapia}">
+                            Cánula nasal a 2 L/min
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            VIGILANCIA CLÍNICA / ELIMINACIÓN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug">
+                            <span th:text="${plan.vigilanciaTexto}">Vig. dolor, llenado capilar, edema, sensibilidad de: Cuello</span>
+                            <span th:each="alerta : ${plan.alertasVigilancia}"
+                                  th:text="${alerta}"
+                                  class="inline-block border border-slate-400 rounded px-1.5 py-0.2 text-[8.5px] font-semibold mx-0.5 bg-slate-50">
+                                        Dolor
+                                    </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            TERAPIA
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800">
+                                    <span th:each="ter : ${plan.terapias}"
+                                          th:text="${ter}"
+                                          class="inline-block border border-slate-400 rounded px-1.5 py-0.2 text-[8.5px] font-semibold mr-1.5 bg-slate-50">
+                                        Física
+                                    </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </article>
+
+        </div>
+
+        <!-- ================= COLUMNA DERECHA ================= -->
+        <div class="space-y-3">
+
+            <!-- BLOQUE 3: SEGURIDAD, MOVILIZACIÓN Y AISLAMIENTO -->
+            <article class="border border-slate-300 rounded-md overflow-hidden">
+                <div class="bg-[#0F3D73] text-white font-bold text-[10.5px] uppercase px-3 py-1.5 tracking-wide">
+                    3. SEGURIDAD, MOVILIZACIÓN Y AISLAMIENTO
+                </div>
+                <table class="w-full text-[9.5px] border-collapse">
+                    <tbody class="divide-y divide-slate-200">
+                    <tr>
+                        <td class="w-[28%] bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            SEGURIDAD / SUJECIÓN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800">
+                                    <span th:each="seg : ${plan.seguridadTags}"
+                                          th:text="${seg}"
+                                          class="inline-block border border-slate-400 rounded px-1.5 py-0.5 text-[8.5px] font-semibold mr-1 bg-slate-50">
+                                        Con férula
+                                    </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            MOVILIZACIÓN / EJERCICIOS
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800">
+                                    <span th:each="mov : ${plan.movilizacionTags}"
+                                          th:text="${mov}"
+                                          class="inline-block border border-slate-400 rounded px-1.5 py-0.5 text-[8.5px] font-semibold mr-1 bg-slate-50">
+                                        Cama
+                                    </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            CONTROL DE LA Y LE
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.controlLiquidosTexto}">
+                            Cuidados con goteo en: Insulina cristalina | Reponer: Volumen a volumen (1:1) con Lactato de Ringer
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            AISLAMIENTO / GERMEN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.aislamientoTexto}">
+                            PROTECTOR 21/12/2026 - 25/12/2026 | Germen: SARM / MRSA
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            HERIDA / CURACIÓN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.heridaTexto}">
+                            Herida: Herida quirúrgica en zona abdominal | Curación: Enfermería - 20/12/2026
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <!-- BLOQUE 4: CUIDADOS, SONDAS Y CURACIONES -->
+            <article class="border border-slate-300 rounded-md overflow-hidden">
+                <div class="bg-[#0F3D73] text-white font-bold text-[10.5px] uppercase px-3 py-1.5 tracking-wide">
+                    4. CUIDADOS, SONDAS Y CURACIONES
+                </div>
+                <table class="w-full text-[9.5px] border-collapse">
+                    <tbody class="divide-y divide-slate-200">
+                    <tr>
+                        <td class="w-[28%] bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            CUIDADO SONDA
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.sondasTexto}">
+                            SGT 21/12/2026 - 25/12/2026 | SOY 21/12/2026 - 25/12/2026
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            CUIDADO SONDA VESICAL
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.sondaVesicalTexto}">
+                            Irrigación con: Solución salina | Cambio: N/A | Cateterismo cada: 8 horas | Horas: 6, 1, 8, 15
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            CUIDADOS DREN
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.drenesTexto}">
+                            Cráneo, Tórax, Abdominal, Nefrostomía
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bg-slate-50/80 font-bold text-[#0F3D73] uppercase px-2.5 py-2 align-top border-r border-slate-200">
+                            ACCESOS VENOSOS
+                        </td>
+                        <td class="px-2.5 py-2 text-slate-800 leading-snug" th:text="${plan.accesosVenososTexto}">
+                            Vena perif. 1 21/12/2026 - 25/12/2026 | CVC 21/12/2026 - 25/12/2026
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </article>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Abre automáticamente el diálogo de impresión al cargar (opcional) -->
+<script>
+    window.addEventListener('load', () => {
+        // Descomenta la siguiente línea si quieres que el diálogo de imprimir abra solo:
+        // window.print();
+    });
+</script>
+</body>
+</html>

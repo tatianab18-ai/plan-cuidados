@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <div  th:fragment="cabeceraPaciente" class="w-full bg-white border-b border-slate-200/80 shadow-xs px-6 pb-3 pt-3 " >
+
+        <div class="max-w-10xl mx-auto">
+
+            <!-- Búsqueda por Historia Clínica (siempre visible, inicia vacío) -->
+            <form th:action="@{/plan-cuidados}" method="get" class="flex items-center gap-3"
+                  th:classappend="${paciente != null} ? 'mb-4' : ''">
+                <label for="historiaClinica" class="text-sm font-bold text-slate-800">Historia clínica</label>
+                <input type="text"
+                       id="historiaClinica"
+                       name="hc"
+                       required
+                       placeholder="Digite número de cédula..."
+                       th:value="${paciente != null ? paciente.historiaClinica : ''}"
+                       class="w-52 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-white transition">
+                <button type="submit"
+                        class="no-print px-4 py-1.5 bg-blue-900/90 hover:bg-blue-900/80 text-white text-xs font-semibold rounded-lg shadow-xs transition cursor-pointer">
+                    Aceptar
+                </button>
+            </form>
+
+            <!-- Grilla de Datos Demográficos y Clínicos (SOLO aparece cuando existe un paciente consultado) -->
+            <div th:if="${paciente != null}" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-2 gap-x-2 text-xs">
+
+        <!-- Fila 1 -->
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium ">Paciente</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.nombreCompleto : 'Camilo Sanchez Cruz'}">Camilo Sanchez Cruz</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Ingreso</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.numeroIngreso : '3'}">3</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Cama</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.cama : '20'}">20</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Procedencia</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.procedencia : 'Popayán'}">Popayán</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Edad</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.edad : '25'}">25</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Fecha de Ingreso</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.fechaIngreso : '02/10/2026'}">02/10/2026</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Especialidad</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.especialidad : 'Especialidad'}">Especialidad</p>
+        </div>
+
+        <!-- Fila 2 -->
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Entidad</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.entidad : 'Nueva EPS'}">Nueva EPS</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <p class="text-[11px] text-slate-400 font-medium">Teléfono</p>
+            <p class="font-bold text-slate-800 mt-0.5" th:text="${paciente != null ? paciente.telefono : '3156167813'}">3156167813</p>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <form th:action="@{/plan-cuidados}" method="get" >
+                <label for="boletaEntregadaA" class="text-[11px] text-slate-400 font-medium">Boleta Entregada A</label>
+                <input type="text"
+                       id="boletaEntregadaA"
+                       name="boletaEntregadaA"
+                       placeholder="Escribrir nombre"
+                       th:text="${paciente != null ? paciente.boletaEntregadaA : ''}"
+                       class=" flex-1 w-full gap-3 font-bold text-slate-800 mt-0.5 rounded-lg focus:outline-none placeholder:font-light focus:border-blue-500 bg-[#F4F7FA] transition pl-1 ">
+
+            </form>
+        </div>
+        <div class="bg-blue-800/5 rounded-md p-1">
+            <form th:action="@{/plan-cuidados}" method="get" >
+                <label for="peso" class="text-[11px] text-slate-400 font-medium">Peso</label>
+                <input type="text"
+                       id="peso"
+                       name="peso"
+                       placeholder="Ej:41kg"
+                       th:text="${paciente != null ? paciente.peso : 'Peso paciente'}"
+                       class=" flex-1 w-full gap-3 font-bold text-slate-800 mt-0.5 rounded-lg focus:outline-none placeholder:font-light focus:border-blue-500 bg-[#F4F7FA] transition pl-1 ">
+
+            </form>
+        </div>
+        <div class="col-span-3 lg:col-span-3 bg-blue-800/5 rounded-md p-1 gap-3 w-full">
+            <form th:action="@{/plan-cuidados}" method="get" >
+                <label for="diagnostico" class="text-[11px] text-slate-400 font-medium">Diagnósticos</label>
+                <input type="text"
+                       id="diagnostico"
+                       name="diagnostico"
+                       placeholder="Escribir diagnóstico"
+                       th:text="${paciente != null ? paciente.diagnosticos : 'Diagnósticos paciente'}"
+                       class=" flex-1 w-full gap-3 font-bold text-slate-800 mt-0.5 rounded-lg focus:outline-none placeholder:font-light focus:border-blue-500 bg-[#F4F7FA] transition pl-1 ">
+
+            </form>
+        </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
