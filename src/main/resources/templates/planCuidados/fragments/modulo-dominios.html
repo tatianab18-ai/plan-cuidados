@@ -104,11 +104,11 @@
 
         <!-- Bloque Riesgos Clínicos -->
         <div>
-            <h3 class="uppercase text-sm font-extrabold text-blue-900/90 ">Riesgos clínicos</h3>
+            <h3 class="uppercase text-sm font-extrabold text-blue-900/90">Riesgos clínicos</h3>
 
-            <div class="space-y-2.5 text-xs text-slate-700 ">
+            <div class="space-y-2.5 text-xs text-slate-700">
                 <!-- Alergia a medicamentos o alimentos + Input -->
-                <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center justify-between gap-2 pt-1">
                     <label class="flex items-center gap-2.5 cursor-pointer select-none">
                         <input type="checkbox"
                                id="chkAlergia"
@@ -123,7 +123,7 @@
                            name="detalleAlergia"
                            disabled
                            placeholder="Escribir..."
-                           class="w-10 sm:w-32 px-2.5 py-0.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 disabled:opacity-60 focus:outline-none focus:border-blue-500 focus:bg-white transition">
+                           class="w-24 sm:w-32 px-2.5 py-0.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 disabled:opacity-60 focus:outline-none focus:border-blue-500 focus:bg-white transition">
                 </div>
 
                 <!-- Fuga, suicidio o robo de niños -->
@@ -157,7 +157,7 @@
                 </label>
 
                 <!-- Riesgo de flebitis -->
-                <label class="flex items-center gap-2.5 cursor-pointer select-none -pb-4">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input type="checkbox"
                            name="riesgosClinicos"
                            value="Riesgo de flebitis"
@@ -167,7 +167,7 @@
                 </label>
 
                 <!-- Riesgo de caídas + Fecha próxima revisión -->
-                <div class="flex flex-wrap items-center justify-between ">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="flex items-center gap-2.5 cursor-pointer select-none">
                         <input type="checkbox"
                                id="chkCaidas"
@@ -197,7 +197,7 @@
 
         <!-- Tarjeta Superior: Lesiones de Piel -->
         <div class="bg-white border border-slate-200/90 rounded-2xl pb-5 pl-5 pr-5 pt-4 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between pb-4 ">
+            <div class="flex flex-wrap items-center justify-between pb-4">
                 <h3 class="uppercase text-sm font-extrabold text-blue-900/90">Lesiones de Piel</h3>
                 <div class="flex items-center gap-2">
                     <span class="text-[10.5px] text-slate-400">Fecha próxima revisión</span>
@@ -216,7 +216,7 @@
                 <button type="button"
                         data-nivel="Bajo"
                         onclick="seleccionarRiesgoPiel(this)"
-                        class="btn-piel rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 text-emerald-600 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        class="btn-piel py-2 px-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 text-emerald-600 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     Riesgo bajo
                 </button>
@@ -335,7 +335,7 @@
     <!-- COLUMNA DERECHA (3 cols): Comentarios de Enfermería                   -->
     <!-- ===================================================================== -->
     <div class="lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col">
-        <label for="comentariosEnfermeria" class=" uppercase text-sm font-extrabold text-blue-900/90 mb-3">
+        <label for="comentariosEnfermeria" class="uppercase text-sm font-extrabold text-blue-900/90 mb-3">
             Comentarios
         </label>
         <textarea id="comentariosEnfermeria"
@@ -343,6 +343,16 @@
                   rows="5"
                   placeholder="Escribir comentarios"
                   class="w-full flex-1 min-h-[200px] p-3 text-xs text-slate-700 placeholder-slate-400 bg-white border border-blue-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 resize-y transition"></textarea>
+
+    </div>
+
+    <!-- Botón Inferior a la Derecha -->
+    <div class="lg:col-span-12 flex justify-end w-full -mt-3">
+        <button type="button"
+                onclick=""
+                class="ml-auto px-9 py-2 bg-blue-900/90 hover:bg-blue-900/80 text-white text-xs font-semibold rounded-lg shadow-xs transition cursor-pointer">
+            Guardar
+        </button>
     </div>
 
 </div>

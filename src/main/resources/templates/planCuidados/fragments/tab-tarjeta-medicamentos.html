@@ -35,17 +35,17 @@
         <div class="tarjeta-med-item bg-white border border-slate-100 rounded-xl shadow-xs overflow-hidden flex flex-col">
 
             <!-- Cabecera Azul: NOMBRE + FECHA -->
-            <div class="bg-blue-900/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+            <div class="bg-[#DFE6F7] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
                 <div class="flex-1 min-w-[180px]">
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-blue-100">Nombre</label>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Nombre</label>
                     <input type="text"
                            name="tarjetaNombre[]"
                            placeholder="NOMBRE MEDICAMENTO"
-                           class="campo-tarjeta-nombre w-full bg-transparent text-base font-extrabold uppercase text-white placeholder-blue-200 border-b border-transparent focus:border-white focus:outline-none">
+                           class="campo-tarjeta-nombre w-full bg-transparent text-base font-extrabold uppercase text-slate-800 placeholder-blue-200 border-b border-transparent focus:border-white focus:outline-none">
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-[11px] font-bold uppercase text-blue-100">Fecha</span>
+                    <span class="text-[11px] font-bold uppercase text-slate-500">Fecha</span>
                     <input type="date"
                            name="tarjetaFecha[]"
                            class="campo-tarjeta-fecha px-2.5 py-1 text-xs font-bold text-slate-800 bg-white rounded-lg border-0 focus:outline-none">
@@ -114,19 +114,9 @@
 
                         <div class="border border-slate-300 rounded-xl px-2 py-1.5 text-center bg-slate-50/40">
                             <label class="block text-[10px] font-bold uppercase text-slate-500">Vía</label>
-                            <select name="tarjetaVia[]"
-                                    class="campo-tarjeta-via w-full text-center text-sm font-extrabold text-slate-800 bg-transparent focus:outline-none mt-0.5 cursor-pointer">
-                                <option value="V.O">V.O</option>
-                                <option value="I.V">I.V</option>
-                                <option value="I.M">I.M</option>
-                                <option value="S.C">S.C</option>
-                                <option value="INH">INH</option>
-                                <option value="TOP">TOP</option>
-                                <option value="SNG">SNG</option>
-                                <option value="SNY">SNY</option>
-                                <option value="SGT">SGT</option>
-                                <option value="OFT">OFT</option>
-                            </select>
+                            <input type="text"
+                                   name="tarjetaVia[]"
+                                   class="campo-tarjeta-via w-full text-center text-sm font-extrabold text-slate-800 bg-transparent focus:outline-none mt-0.5 cursor-pointer">
                         </div>
                     </div>
 

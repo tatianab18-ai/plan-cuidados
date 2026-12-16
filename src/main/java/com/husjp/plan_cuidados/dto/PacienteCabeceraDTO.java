@@ -1,4 +1,4 @@
-package co.gov.hospitalsanjose.plancuidados.dto;
+package com.husjp.plan_cuidados.dto;
 
 public class PacienteCabeceraDTO {
 

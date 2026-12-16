@@ -1,13 +1,17 @@
 package com.husjp.plan_cuidados.controller;
 
-import co.gov.hospitalsanjose.plancuidados.dto.PacienteCabeceraDTO;
+import com.husjp.plan_cuidados.dto.PacienteCabeceraDTO;
+import com.husjp.plan_cuidados.dto.PlanCuidadosDTO;
+import com.husjp.plan_cuidados.service.PlanCuidadosService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
@@ -20,6 +24,17 @@ import java.util.Map;
 @Controller
 @RequestMapping("/plan-cuidados")
 public class PlanCuidadosController {
+
+    private final PlanCuidadosService planCuidadosService;
+
+    public PlanCuidadosController(PlanCuidadosService planCuidadosService) {
+        this.planCuidadosService = planCuidadosService;
+    }
+
+    @ModelAttribute("plan")
+    public PlanCuidadosDTO inicializarPlan() {
+        return new PlanCuidadosDTO();
+    }
 
     @GetMapping
     public String mostrarPlanCuidados(
@@ -41,15 +56,39 @@ public class PlanCuidadosController {
                 hoy.minusDays(2).format(formato)
         );
 
+        PlanCuidadosDTO plan = new PlanCuidadosDTO();
+        boolean pacienteEncontrado = false;
+        String mensajeHcNoEncontrada = null;
+
         if (hc != null && !hc.trim().isEmpty()) {
             String cedula = hc.trim();
             model.addAttribute("hcBuscada", cedula);
+
             PacienteCabeceraDTO paciente = obtenerPacienteDemo(cedula);
-            if (paciente != null) {
+            boolean tieneDatosValidos = paciente != null
+                    && paciente.getHistoriaClinica() != null
+                    && !paciente.getHistoriaClinica().trim().isEmpty()
+                    && paciente.getNombreCompleto() != null
+                    && !paciente.getNombreCompleto().trim().isEmpty();
+
+            if (tieneDatosValidos) {
+                pacienteEncontrado = true;
                 model.addAttribute("paciente", paciente);
+
+                // Si tu PlanCuidadosService tiene un método para obtener/calcular el plan,
+                // asegúrate de que el nombre coincida y nunca retorne null:
+                // PlanCuidadosDTO planConsultado = planCuidadosService.obtenerPlan(cedula, fechaSeleccionada);
+                // if (planConsultado != null) {
+                //     plan = planConsultado;
+                // }
+            } else {
+                mensajeHcNoEncontrada = "La historia clínica \"" + cedula + "\" no existe.";
             }
         }
 
+        model.addAttribute("pacienteEncontrado", pacienteEncontrado);
+        model.addAttribute("mensajeHcNoEncontrada", mensajeHcNoEncontrada);
+        model.addAttribute("plan", plan);
         model.addAttribute("fechasDisponibles", fechasDisponibles);
         model.addAttribute("fechaSeleccionada", fechaSeleccionada);
 
@@ -57,8 +96,36 @@ public class PlanCuidadosController {
     }
 
     @PostMapping("/guardar")
-    public String guardarPlanCuidados(@RequestParam(name = "hc", required = false) String hc) {
-        return "redirect:/plan-cuidados?hc=" + (hc != null ? hc : "1002962934");
+    public String guardarPlanCuidados(
+            @RequestParam(name = "hc", required = false) String hc,
+            @RequestParam(name = "acudiente", required = false) String acudiente,
+            @RequestParam(name = "peso", required = false) String peso,
+            @RequestParam(name = "diagnostico", required = false) String diagnostico,
+            @RequestParam MultiValueMap<String, String> params,
+            RedirectAttributes redirectAttributes) {
+
+        String hcLimpio = normalizarTexto(hc);
+        String hcDestino = hcLimpio != null ? hcLimpio : "1002962934";
+
+        String acudienteLimpio = normalizarTexto(acudiente);
+        String pesoLimpio = normalizarTexto(peso);
+        String diagnosticoLimpio = normalizarTexto(diagnostico);
+
+        planCuidadosService.guardarPlan(hcDestino, acudienteLimpio, pesoLimpio, diagnosticoLimpio, params);
+
+        redirectAttributes.addFlashAttribute("acudienteGuardado", acudienteLimpio);
+        redirectAttributes.addFlashAttribute("pesoGuardado", pesoLimpio);
+        redirectAttributes.addFlashAttribute("diagnosticoGuardado", diagnosticoLimpio);
+
+        return "redirect:/plan-cuidados?hc=" + hcDestino;
+    }
+
+    private String normalizarTexto(String valor) {
+        if (valor == null) {
+            return null;
+        }
+        String trimmed = valor.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     @RequestMapping(value = "/imprimir", method = {RequestMethod.GET, RequestMethod.POST})
@@ -67,9 +134,45 @@ public class PlanCuidadosController {
             @RequestParam(required = false) MultiValueMap<String, String> formParams,
             Model model) {
 
-        // 1. Cargar cabecera del paciente
-        Map<String, Object> paciente = obtenerPacienteImpresion(hc);
-        model.addAttribute("paciente", paciente);
+        // 1. Cargar cabecera del paciente desde el servicio (con los datos guardados)
+        PlanCuidadosService.PacienteDatos pacienteGuardado = planCuidadosService.obtenerPacienteParaVista(hc);
+
+        String acudienteForm = normalizarTexto(obtenerValor(formParams, "acudiente", null));
+        String pesoForm = normalizarTexto(obtenerValor(formParams, "peso", null));
+        String diagnosticoForm = normalizarTexto(obtenerValor(formParams, "diagnostico", null));
+
+        if (acudienteForm != null || pesoForm != null || diagnosticoForm != null) {
+            planCuidadosService.guardarPlan(
+                    hc,
+                    acudienteForm != null ? acudienteForm : pacienteGuardado.getAcudiente(),
+                    pesoForm != null ? pesoForm : pacienteGuardado.getPeso(),
+                    diagnosticoForm != null ? diagnosticoForm : pacienteGuardado.getDiagnostico(),
+                    formParams
+            );
+            pacienteGuardado = planCuidadosService.obtenerPacienteParaVista(hc);
+        }
+
+        String cedula = (hc != null && !hc.trim().isEmpty()) ? hc.trim() : "1002962934";
+
+        PacienteCabeceraDTO pacienteDto = new PacienteCabeceraDTO(
+                (pacienteGuardado != null && pacienteGuardado.getHistoriaClinica() != null) ? pacienteGuardado.getHistoriaClinica() : cedula,
+                (pacienteGuardado != null && pacienteGuardado.getNombre() != null) ? pacienteGuardado.getNombre() : "Camilo Sanchez Cruz",
+                (pacienteGuardado != null && pacienteGuardado.getIngreso() != null) ? pacienteGuardado.getIngreso() : "3",
+                (pacienteGuardado != null && pacienteGuardado.getCama() != null) ? pacienteGuardado.getCama() : "20",
+                (pacienteGuardado != null && pacienteGuardado.getProcedencia() != null) ? pacienteGuardado.getProcedencia() : "Popayán",
+                (pacienteGuardado != null && pacienteGuardado.getEdad() != null) ? Integer.valueOf(pacienteGuardado.getEdad().toString().trim()) : 25,
+                (pacienteGuardado != null && pacienteGuardado.getFechaIngreso() != null) ? pacienteGuardado.getFechaIngreso() : "02/10/2026",
+                (pacienteGuardado != null && pacienteGuardado.getEspecialidad() != null) ? pacienteGuardado.getEspecialidad() : "Urgencias",
+                (pacienteGuardado != null && pacienteGuardado.getEntidad() != null) ? pacienteGuardado.getEntidad() : "Nueva EPS",
+                (pacienteGuardado != null && pacienteGuardado.getTelefono() != null) ? pacienteGuardado.getTelefono() : "3156167813",
+                (pacienteGuardado != null && pacienteGuardado.getAcudiente() != null) ? pacienteGuardado.getAcudiente() : "",
+                (pacienteGuardado != null && pacienteGuardado.getPeso() != null) ? pacienteGuardado.getPeso() : "",
+                (pacienteGuardado != null && pacienteGuardado.getDiagnostico() != null) ? pacienteGuardado.getDiagnostico() : ""
+        );
+
+        model.addAttribute("paciente", pacienteDto);
+
+        model.addAttribute("paciente", pacienteDto);
 
         // 2. Construir mapa resumen SOLO con lo seleccionado en el formulario (vacío si no hay selección)
         Map<String, Object> plan = new HashMap<>();
@@ -110,47 +213,36 @@ public class PlanCuidadosController {
     }
 
     private PacienteCabeceraDTO obtenerPacienteDemo(String hc) {
-        String cedula = (hc != null && !hc.trim().isEmpty()) ? hc.trim() : "1002962934";
-        if ("1002962934".equals(cedula)) {
-            return new PacienteCabeceraDTO(
-                    cedula,
-                    "Camilo Sanchez Cruz",
-                    "3",
-                    "20",
-                    "Popayán",
-                    25,
-                    "02/10/2026",
-                    "Urgencias",
-                    "Nueva EPS",
-                    "3156167813",
-                    "",
-                    "",
-                    ""
-            );
+        if (hc == null || hc.trim().isEmpty()) {
+            return null;
         }
-        return null;
+        String cedula = hc.trim();
+        PlanCuidadosService.PacienteDatos guardados = planCuidadosService.buscarPacienteExistente(cedula);
+
+        boolean existePaciente = "1002962934".equals(cedula)
+                || (guardados != null && guardados.getNombre() != null && !guardados.getNombre().trim().isEmpty());
+
+        if (!existePaciente) {
+            return null;
+        }
+
+        PacienteCabeceraDTO dto = new PacienteCabeceraDTO();
+        dto.setHistoriaClinica(cedula);
+        dto.setNombreCompleto(guardados != null && guardados.getNombre() != null ? guardados.getNombre() : "Camilo Sanchez Cruz");
+        dto.setNumeroIngreso(guardados != null && guardados.getIngreso() != null ? guardados.getIngreso() : "3");
+        dto.setCama(guardados != null && guardados.getCama() != null ? guardados.getCama() : "20");
+        dto.setProcedencia(guardados != null && guardados.getProcedencia() != null ? guardados.getProcedencia() : "Popayán");
+        dto.setEdad(25);
+        dto.setFechaIngreso(guardados != null && guardados.getFechaIngreso() != null ? guardados.getFechaIngreso() : "02/10/2026");
+        dto.setEspecialidad(guardados != null && guardados.getEspecialidad() != null ? guardados.getEspecialidad() : "Urgencias");
+        dto.setEntidad(guardados != null && guardados.getEntidad() != null ? guardados.getEntidad() : "Nueva EPS");
+        dto.setTelefono(guardados != null && guardados.getTelefono() != null ? guardados.getTelefono() : "3156167813");
+        dto.setBoletaEntregadaA(guardados != null ? guardados.getAcudiente() : null);
+        dto.setPeso(guardados != null ? guardados.getPeso() : null);
+        dto.setDiagnosticos(guardados != null ? guardados.getDiagnostico() : null);
+        return dto;
     }
 
-    private Map<String, Object> obtenerPacienteImpresion(String hc) {
-        String cedula = (hc != null && !hc.trim().isEmpty()) ? hc.trim() : "1002962934";
-
-        Map<String, Object> paciente = new HashMap<>();
-        paciente.put("historiaClinica", cedula);
-        paciente.put("nombre", "Camilo Sanchez Cruz");
-        paciente.put("ingreso", "3");
-        paciente.put("cama", "20");
-        paciente.put("procedencia", "Popayán");
-        paciente.put("edad", 25);
-        paciente.put("fechaIngreso", "02/10/2026");
-        paciente.put("especialidad", "Urgencias");
-        paciente.put("entidad", "Nueva EPS");
-        paciente.put("telefono", "3156167813");
-        paciente.put("acudiente", "Daniel Cruz");
-        paciente.put("peso", "60kg");
-        paciente.put("diagnostico", "Diagnósticos paciente");
-
-        return paciente;
-    }
 
 
     // =================  Métodos auxiliares para el Bloque 1 =================
@@ -196,10 +288,8 @@ public class PlanCuidadosController {
     }
 
     private String construirTextoRiesgosIP(MultiValueMap<String, String> params) {
-        // Si el switch no está encendido, no imprimir nada
         if (params == null || !params.containsKey("tieneRiesgosIP")) return "";
 
-        // Se leen las listas crudas (sin filtrar vacíos) para mantener el índice exacto de cada fila
         List<String> tipos = params.getOrDefault("tipoRiesgoIP", List.of());
         List<String> descripciones = params.getOrDefault("descripcionRiesgoIP", List.of());
         List<String> conductas = params.getOrDefault("conductaRiesgoIP", List.of());
@@ -212,7 +302,6 @@ public class PlanCuidadosController {
             String desc = (i < descripciones.size() && descripciones.get(i) != null) ? descripciones.get(i).trim() : "";
             String cond = (i < conductas.size() && conductas.get(i) != null) ? conductas.get(i).trim() : "";
 
-            // Ignorar filas completamente en blanco
             if (tipo.isEmpty() && desc.isEmpty() && cond.isEmpty()) continue;
 
             StringBuilder sb = new StringBuilder();
@@ -233,7 +322,6 @@ public class PlanCuidadosController {
         return String.join(" | ", filasFormateadas);
     }
 
-
     // =================  Métodos auxiliares para el Bloque 2 =================
 
     private List<String> obtenerLista(MultiValueMap<String, String> params, String key) {
@@ -246,7 +334,6 @@ public class PlanCuidadosController {
     private String construirTextoTipoDieta(MultiValueMap<String, String> params) {
         List<String> bloques = new ArrayList<>();
 
-        // 1. Nutrición Enteral (NE)
         if (params != null && params.containsKey("tieneNE")) {
             String nombre = obtenerValor(params, "nombreDietaNE", "");
             String vol = obtenerValor(params, "volumenNE", "");
@@ -263,7 +350,6 @@ public class PlanCuidadosController {
             bloques.add(String.join(" | ", partes));
         }
 
-        // 2. Nutrición Parenteral Total (TPN)
         if (params != null && params.containsKey("tieneTPN")) {
             String nombre = obtenerValor(params, "nombreDietaTPN", "");
             String vol = obtenerValor(params, "volumenTPN", "");
@@ -324,13 +410,11 @@ public class PlanCuidadosController {
         return "Vigilar dolor, llenado capilar, edema, sensibilidad de: " + zona;
     }
 
-
     // =================  Métodos auxiliares para el Bloque 3 =================
 
     private List<String> construirListaSeguridad(MultiValueMap<String, String> params) {
         List<String> resultado = new ArrayList<>();
 
-        // 1. Medidas de seguridad y protección
         List<String> medidas = obtenerLista(params, "medidasSeguridad[]");
         String extremidad = obtenerValor(params, "extremidadAfectada", "");
 
@@ -355,7 +439,6 @@ public class PlanCuidadosController {
             }
         }
 
-        // 2. Medidas de sujeción
         List<String> sujeciones = obtenerLista(params, "medidasSujecion[]");
         for (String s : sujeciones) {
             switch (s) {
@@ -370,7 +453,6 @@ public class PlanCuidadosController {
             }
         }
 
-        // 3. Reposo
         String reposo = obtenerValor(params, "tipoReposo", "");
         if (!reposo.isEmpty()) {
             resultado.add("Reposo: " + reposo);
@@ -382,7 +464,6 @@ public class PlanCuidadosController {
     private List<String> construirListaMovilizacion(MultiValueMap<String, String> params) {
         List<String> resultado = new ArrayList<>();
 
-        // Movilizar en
         List<String> movilizar = obtenerLista(params, "movilizarEn[]");
         for (String mov : movilizar) {
             switch (mov) {
@@ -400,7 +481,6 @@ public class PlanCuidadosController {
             }
         }
 
-        // Ejercicios
         List<String> ejercicios = obtenerLista(params, "ejercicios[]");
         for (String ej : ejercicios) {
             switch (ej) {
@@ -439,7 +519,7 @@ public class PlanCuidadosController {
 
         List<String> partes = new ArrayList<>();
         for (String tipo : aislamientos) {
-            String sufijoCampo = quitarTildes(tipo); // Protector, Contacto, Aereo, Gotas
+            String sufijoCampo = quitarTildes(tipo);
             String inicio = formatearFecha(obtenerValor(params, "fechaInicio" + sufijoCampo, ""));
             String fin = formatearFecha(obtenerValor(params, "fechaFin" + sufijoCampo, ""));
 
